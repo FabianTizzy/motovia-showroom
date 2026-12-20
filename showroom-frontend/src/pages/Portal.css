@@ -1,0 +1,12 @@
+.notice { margin-bottom: 20px; padding: 12px 16px; border-radius: var(--r-md); background: var(--brand-soft); color: var(--brand); font-size: 13px; }
+.orders { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.order-card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.order-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.order-card .meta { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0 12px; font-size: 13px; color: var(--muted); }
+.order-card .meta strong { color: var(--text); }
+.order-card .link { margin-bottom: 4px; }
+.sum-card { margin-bottom: 16px; }
+.sum-card strong { display: block; margin-top: 4px; font-family: var(--font-display); font-size: 36px; font-weight: 600; }
+.matrix th.c, .matrix td.c { text-align: center; }
+.matrix td.yes { color: var(--ok); font-weight: 700; }
+.matrix td.no { color: #b6bfce; }

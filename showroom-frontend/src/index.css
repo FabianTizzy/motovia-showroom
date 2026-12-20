@@ -1,0 +1,48 @@
+:root {
+  --ink: #0b1530;
+  --ink-2: #16234d;
+  --bg: #eef2fa;
+  --surface: #fff;
+  --line: #dbe3f1;
+  --text: #0f1a33;
+  --muted: #5f6c85;
+  --brand: #2459f5;
+  --brand-soft: #e6edff;
+  --amber: #8db0ff;
+  --ok: #12a66b;
+  --ok-soft: #e3f6ee;
+  --warn-soft: #fff3dc;
+  --bad: #e5484d;
+  --bad-soft: #fdeaea;
+  --r-lg: 18px;
+  --r-md: 12px;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, Consolas, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.info-card { margin-top: 24px; max-width: 520px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; }
+.info-card h2 { font-size: 20px; margin-bottom: 6px; }
+.info-card p { color: var(--muted); }
+
+.eyebrow {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted);
+}
+.display {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em;
+  line-height: 1.05; font-variant-numeric: lining-nums;
+}
+.display em, .card-head h3 em { font-style: italic; font-weight: 500; color: var(--brand); }

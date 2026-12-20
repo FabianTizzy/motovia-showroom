@@ -1,0 +1,29 @@
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.k-hero, .k-section { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.k-hero { padding-top: 72px; padding-bottom: 56px; }
+.k-hero h1 { font-size: clamp(40px, 7vw, 76px); margin: 12px 0 16px; max-width: 12em; }
+.k-hero .lead { color: var(--muted); max-width: 520px; font-size: 16px; }
+.k-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.k-btn { padding: 13px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--brand); color: #fff; }
+.k-btn.ghost { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
+.k-section { padding-bottom: 72px; scroll-margin-top: 80px; }
+.k-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.k-head h2 { font-family: var(--font-display); font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.k-head h2 em { font-style: italic; font-weight: 500; color: var(--brand); }
+.k-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.k-chip { padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; color: var(--muted); }
+.k-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.k-search { height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.k-search:focus { outline: 2px solid var(--brand); border-color: transparent; }
+.k-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.k-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 14px 20px; transition: transform 0.2s, box-shadow 0.2s; }
+.k-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(11, 21, 48, 0.08); }
+.k-thumb { height: 150px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px; background: linear-gradient(135deg, var(--ink), var(--ink-2)); color: var(--amber); }
+.k-card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: -0.01em; margin: 2px 0 6px; }
+.k-price { font-weight: 700; color: var(--brand); }
+.k-branches { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.k-branch { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.k-branch h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.k-branch p { color: var(--muted); }
+.k-branch a { margin-top: 8px; color: var(--brand); font-weight: 600; text-decoration: none; }
+.k-empty { padding: 32px; text-align: center; color: var(--muted); grid-column: 1 / -1; }
