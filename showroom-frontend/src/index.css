@@ -1,48 +1,67 @@
 :root {
-  --ink: #0b1530;
-  --ink-2: #16234d;
-  --bg: #eef2fa;
-  --surface: #fff;
-  --line: #dbe3f1;
-  --text: #0f1a33;
-  --muted: #5f6c85;
-  --brand: #2459f5;
-  --brand-soft: #e6edff;
+  color-scheme: dark;
+  --ink: #081022;
+  --ink-2: #111d3a;
+  --bg: #050b1a;
+  --surface: #0b1530;
+  --line: rgba(140, 170, 230, 0.16);
+  --text: #e9efff;
+  --muted: #8a9abb;
+  --brand: #3d7bff;
+  --brand-soft: rgba(61, 123, 255, 0.16);
   --amber: #8db0ff;
-  --ok: #12a66b;
-  --ok-soft: #e3f6ee;
-  --warn-soft: #fff3dc;
-  --bad: #e5484d;
-  --bad-soft: #fdeaea;
-  --r-lg: 18px;
-  --r-md: 12px;
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-mono: "Space Mono", ui-monospace, Consolas, monospace;
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #f5b64a;
+  --warn-soft: rgba(245, 182, 74, 0.14);
+  --bad: #ff6b72;
+  --bad-soft: rgba(255, 107, 114, 0.14);
+  --r-lg: 20px;
+  --r-md: 14px;
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
   font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  background: var(--bg);
   color: var(--text);
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums;
+  background:
+    radial-gradient(900px 500px at 75% -8%, rgba(40, 100, 230, 0.38), transparent 65%),
+    radial-gradient(700px 500px at -10% 110%, rgba(30, 70, 170, 0.25), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
 }
 button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
 button { cursor: pointer; }
+option { background: #0b1530; color: var(--text); }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
 .info-card { margin-top: 24px; max-width: 520px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; }
 .info-card h2 { font-size: 20px; margin-bottom: 6px; }
 .info-card p { color: var(--muted); }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.display { font-weight: 300; letter-spacing: -0.035em; line-height: 1.05; }
 
-.eyebrow {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--muted);
-}
-.display {
-  font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em;
-  line-height: 1.05; font-variant-numeric: lining-nums;
-}
-.display em, .card-head h3 em { font-style: italic; font-weight: 500; color: var(--brand); }
+/* Penyesuaian tema gelap untuk CSS lama (body di depan supaya menang atas aturan lama) */
+body .display em, body .card-head h3 em, body .k-head h2 em { font-style: normal; color: var(--brand); font-weight: inherit; }
+body .page-head h1.hero { font-weight: 300; }
+body .card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(14px); }
+body .card-head h3 { font-weight: 500; letter-spacing: -0.01em; }
+body .kpi strong { font-weight: 300; }
+body .kpi:first-child { background: linear-gradient(135deg, #1d52e0, #0c2a7a); border-color: transparent; }
+body .kpi:first-child p { color: #bcd0ff; }
+body .bar { background: rgba(255, 255, 255, 0.08); }
+body .bar i { background: linear-gradient(90deg, #3d7bff, #8db0ff); }
+body .segmented button.on, body .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+body tr.clickable:hover td, body tr.clickable:focus-visible td { background: rgba(255, 255, 255, 0.04); }
+body .pill.BelumBayar { color: var(--warn); }
+body .navbar { background: rgba(5, 11, 26, 0.72); }
+body .logout { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); }
+body .sidebar { border-right: 1px solid var(--line); }
+body .drawer { background: #0a1329; }
+body .pay-form, body .total { background: rgba(255, 255, 255, 0.04); }
