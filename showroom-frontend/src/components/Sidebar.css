@@ -45,3 +45,4 @@
   font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
 }
 .sidebar-menu { scrollbar-width: thin; scrollbar-color: #2a3768 transparent; }
+.brand-img { width: 42px; height: auto; }

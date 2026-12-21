@@ -35,8 +35,8 @@ export default function Sidebar({ open, onClose }) {
     <>
       <div className={`sidebar-scrim ${open ? "show" : ""}`} onClick={onClose} />
       <aside className={`sidebar ${open ? "open" : ""}`}>
-        <div className="sidebar-brand">
-          <span className="brand-mark">M</span>
+          <div className="sidebar-brand">
+          <img className="brand-img" src="/logo-mark.png" alt="" />
           <div>
             <strong>MotoVia</strong>
             <small>Showroom Motor</small>
