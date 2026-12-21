@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { HOME, useAuth } from "../auth/auth";
-import Icon from "../components/Icon";
+import AuthSide from "../components/AuthSide";
+import PasswordInput from "../components/PasswordInput";
 import "./Login.css";
 
 const DEMO = [
@@ -17,8 +18,6 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showPw, setShowPw] = useState(false);
-  
 
   if (user) return <Navigate to={HOME[user.role]} replace />;
 
@@ -37,43 +36,23 @@ export default function Login() {
 
   return (
     <div className="login">
-      <aside className="login-side">
-        <div className="login-logo"><span>M</span>MotoVia</div>
-        <h1>Kelola penjualan showroom dalam satu tempat.</h1>
-        <p>Pemesanan, pembayaran, dan laporan penjualan semua cabang.</p>
-      </aside>
-
+      <AuthSide title="Kelola penjualan showroom" dim="dalam satu tempat." />
       <main className="login-main">
         <form className="login-form" onSubmit={submit}>
-          <h2>Masuk</h2>
+          <h2 className="display">Masuk</h2>
           <p className="muted">Gunakan akun MotoVia kamu.</p>
 
           <label>Username
             <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required />
           </label>
           <label>Password
-            <div className="pw">
-  <input
-    type={showPw ? "text" : "password"}
-    value={password}
-    onChange={(e) => setPassword(e.target.value)}
-    autoComplete="current-password"
-    required
-  />
-  <button
-    type="button"
-    className="pw-toggle"
-    onClick={() => setShowPw((v) => !v)}
-    aria-label={showPw ? "Sembunyikan password" : "Tampilkan password"}
-    aria-pressed={showPw}
-  >
-    <Icon name={showPw ? "eyeOff" : "eye"} size={18} />
-  </button>
-
-</div>
+            <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           </label>
+
           {error && <p className="login-error" role="alert">{error}</p>}
           <button className="login-btn" disabled={loading}>{loading ? "Memeriksa..." : "Masuk"}</button>
+
+          <p className="alt">Belum punya akun? <Link to="/daftar">Daftar</Link></p>
 
           <div className="demo">
             <span>Akun contoh (data tiruan):</span>
@@ -82,11 +61,7 @@ export default function Login() {
                 <button type="button" key={d.label} onClick={() => { setUsername(d.username); setPassword(d.password); }}>{d.label}</button>
               ))}
             </div>
-          </div>          
-          <div className="demo">
-            {/* ...isi lama tetap... */}
           </div>
-
           <Link className="back" to="/katalog">← Lihat katalog motor</Link>
         </form>
       </main>

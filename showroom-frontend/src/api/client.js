@@ -72,6 +72,7 @@ const real = {
       ? http(`/akun/${row.id_user}`, { method: "PUT", body: { password_baru: v.password_baru } })
       : http("/akun", { method: "POST", body: { username: v.username, password: v.password, email_pembeli: v.email_pembeli } }),
   deleteAkun: (row) => http(`/akun/${row.id_user}`, { method: "DELETE" }),
+    register: (body) => http("/auth/register", { method: "POST", body }),
 };
 
 

@@ -16,6 +16,7 @@ import AdminLayout from "./layouts/AdminLayout";
 import PublicLayout from "./layouts/PublicLayout";
 import RequireAuth from "./auth/RequireAuth";
 import { AuthProvider, HOME, useAuth } from "./auth/auth";
+import Register from "./pages/Register";
 
 // [kunci akses, alamat, halaman]. Kunci akses menentukan role mana yang boleh masuk (lihat auth.jsx).
 const PROTECTED = [
@@ -43,7 +44,8 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<PublicLayout />}>
-            <Route path="/katalog" element={<Katalog />} />
+          <Route path="/katalog" element={<Katalog />} />
+            <Route path="/daftar" element={<Register />} />
           </Route>
           <Route path="/login" element={<Login />} />
           <Route element={<RequireAuth />}>

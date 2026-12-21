@@ -36,16 +36,18 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(load);
   const user = session?.user ?? null;
 
-  const login = async (username, password) => {
-    const s = await api.login(username, password);
+  const start = (s) => {
     localStorage.setItem(KEY, JSON.stringify(s));
     setSession(s);
     return s.user;
   };
+
+  const login = async (username, password) => start(await api.login(username, password));
+  const register = async (data) => start(await api.register(data));
   const logout = () => { localStorage.removeItem(KEY); setSession(null); };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, can: (k) => !!user && canSee(user.role, k) }}>
+    <AuthContext.Provider value={{ user, login, register, logout, can: (k) => !!user && canSee(user.role, k) }}>
       {children}
     </AuthContext.Provider>
   );

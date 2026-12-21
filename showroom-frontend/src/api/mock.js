@@ -90,6 +90,23 @@ export default {
     if (!u || u.password !== password) throw new Error("Username atau password salah");
     return wait({ token: "mock-token", user: u.user });
   },
+
+    async register(v) {
+    const email = (v.email_pembeli || "").trim().toLowerCase();
+    const username = (v.username || "").trim().toLowerCase();
+    const nama = (v.nama_pembeli || "").trim();
+    if (!nama || !email || !username) throw new Error("Nama, email, dan username wajib diisi");
+    if ((v.password || "").length < 6) throw new Error("Password minimal 6 karakter");
+    if (USERS[username]) throw new Error("Username sudah dipakai");
+    if (BUYERS.some((b) => b.email_pembeli === email)) {
+      throw new Error("Email sudah terdaftar. Jika pernah membeli di showroom, minta kasir membuatkan akunmu.");
+    }
+    BUYERS.push({ email_pembeli: email, nama_pembeli: nama, alamat_pembeli: (v.alamat_pembeli || "").trim() });
+    const user = { id_user: `U${200 + Object.keys(USERS).length}`, nama, role: "pengguna", email_pembeli: email };
+    USERS[username] = { password: v.password, user };
+    return wait({ token: "mock-token", user });
+  },
+
   async summary() {
     const isKasir = session()?.user.role === "kasir";
     return wait({
